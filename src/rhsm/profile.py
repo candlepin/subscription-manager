@@ -15,7 +15,7 @@ import logging
 import importlib.util
 import rpm
 import os.path
-from typing import List, Union
+from typing import List, Optional, Union
 
 from rhsm import ourjson as json
 from rhsm.utils import suppress_output
@@ -380,7 +380,7 @@ class Package:
         return value
 
 
-def parse_rpm_string(rpm_string: str) -> dict | None:
+def parse_rpm_string(rpm_string: str) -> Optional[dict]:
     """
     Parses a standard RPM package string into its NVR components using hawkey.
 
@@ -389,7 +389,7 @@ def parse_rpm_string(rpm_string: str) -> dict | None:
             Example: "NetworkManager-cloud-setup-1:1.54.0-2.fc43.x86_64"
 
         Returns:
-        dict | None: A dictionary with the following keys if the match is successful:
+        Optional[dict]: A dictionary with the following keys if the match is successful:
             - 'name': The package name (including any internal hyphens).
             - 'version': The version string (e.g., '1.54.0').
             - 'epoch': The epoch string (e.g., '1').
@@ -419,7 +419,7 @@ def parse_rpm_string(rpm_string: str) -> dict | None:
         }
 
     except Exception as e:
-        logging.debug(f"Failed to parse rpm nevra string '{rpm_string}': {e}")
+        log.debug(f"Failed to parse rpm nevra string '{rpm_string}': {e}")
         return None
 
 
@@ -444,8 +444,8 @@ def _get_immutable_packages() -> set:
     For bootc systems, uses rpm-ostree to get the true base commit packages.
     Returns a set of tuples (name, version, epoch, release, arch).
 
-    The Python OSTree API does not provide information abot packages, this is why
-    this function calls the rpm-ostree tool and parses its output to get the need information.
+    The Python OSTree API does not provide information about packages, this is why
+    this function calls the rpm-ostree tool and parses its output to get the needed information.
     """
     immutable_packages = set()
 
