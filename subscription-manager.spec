@@ -83,7 +83,7 @@
 %global exclude_packages %{exclude_packages}"
 
 Name: subscription-manager
-Version: 1.30.16
+Version: 1.30.17
 Release: 1%{?dist}
 Summary: Tools and libraries for subscription and repository management
 %if 0%{?suse_version}
@@ -679,6 +679,88 @@ rm -f /var/lib/rhsm/cache/rhsm_icon.json
 rm -f /var/lib/rhsm/cache/content_access_mode.json
 
 %changelog
+* Tue Dec 01 2026 Jiri Hnidek <jhnidek@redhat.com> 1.30.17-1
+- Added translation using Weblate (Swedish) (po@danielnylander.se)
+- Translated using Weblate (Latvian) (rprieditis@gmail.com)
+- Translated using Weblate (Georgian) (temuri.doghonadze@gmail.com)
+- Translated using Weblate (Georgian) (noreply-mt-weblate-translation-
+  memory@weblate.org)
+- Translated using Weblate (Chinese (Simplified) (zh_CN))
+  (kun17.kung317@silomails.com)
+- test: added new tests for the persistence related implemented functions
+  (macano@redhat.com)
+- feat: added package persistence info in packages profile (macano@redhat.com)
+- ci: bump black from 26.3.1 to 26.10.1
+  (49699333+dependabot[bot]@users.noreply.github.com)
+- fix: Removed unverified GitHub actions (jhnidek@redhat.com)
+- fix: Remove unverified GitHub action (jhnidek@redhat.com)
+- fix: Check the identity certificate exists in the proxy 401 path
+  (89797201+mufeso@users.noreply.github.com)
+- fix: Raise the real SSL error during first registration
+  (89797201+mufeso@users.noreply.github.com)
+- spec: disable dnf-4 plugins on RHEL 11 and Fedora 46 (yselkowi@redhat.com)
+- test: Added more unit tests for _certificate.so (jhnidek@redhat.com)
+- fix: Build certificate.so with OpenSSL 4.x (jhnidek@redhat.com)
+- Translated using Weblate (Chinese (Simplified) (zh_CN)) (jhnidek@redhat.com)
+- Translated using Weblate (Czech) (pavel.borecki@gmail.com)
+- Translated using Weblate (Czech) (noreply+1580@weblate.org)
+- Translated using Weblate (Czech) (jsefler@redhat.com)
+- Translated using Weblate (Czech) (noreply-mt-weblate-translation-
+  memory@weblate.org)
+- Translated using Weblate (Czech) (pavel.borecki@gmail.com)
+- Translated using Weblate (Czech) (jan.kalabza@gmail.com)
+- Translated using Weblate (Georgian) (noreply-mt-weblate-translation-
+  memory@weblate.org)
+- Translated using Weblate (Georgian) (temuri.doghonadze@gmail.com)
+- Translated using Weblate (Sinhala) (r45xveza@pm.me)
+- Translated using Weblate (Chinese (Traditional) (zh_TW)) (noreply-mt-weblate-
+  translation-memory@weblate.org)
+- Translated using Weblate (Chinese (Traditional) (zh_TW)) (jsefler@redhat.com)
+- Translated using Weblate (Chinese (Traditional) (zh_TW)) (chzang55@gmail.com)
+- Translated using Weblate (Chinese (Simplified) (zh_CN)) (noreply-webhook-
+  github@weblate.org)
+- Translated using Weblate (Chinese (Simplified) (zh_CN))
+  (mariocanfly@hotmail.com)
+- Translated using Weblate (Chinese (Simplified) (zh_CN)) (suanand@redhat.com)
+- Translated using Weblate (Russian) (aleksejfedorov963@gmail.com)
+- Translated using Weblate (Russian) (jsefler@redhat.com)
+- Translated using Weblate (Russian) (adem4ik@gmail.com)
+- Translated using Weblate (Portuguese (Brazil)) (rafaelff@gnome.org)
+- Translated using Weblate (Korean) (noreply-mt-weblate-translation-
+  memory@weblate.org)
+- Translated using Weblate (Portuguese (Brazil)) (jsefler@redhat.com)
+- Translated using Weblate (Chinese (Simplified) (zh_CN)) (ljanda@redhat.com)
+- Translated using Weblate (Korean) (suanand@redhat.com)
+- Translated using Weblate (Japanese) (noreply-webhook-github@weblate.org)
+- Translated using Weblate (Japanese) (ptoscano@redhat.com)
+- Translated using Weblate (Korean) (simmon@nplob.com)
+- Translated using Weblate (Japanese) (mhorky@redhat.com)
+- Translated using Weblate (Italian) (ali.ciloqlu@murena.io)
+- Translated using Weblate (Italian) (noreply-mt-weblate-translation-
+  memory@weblate.org)
+- Translated using Weblate (Italian) (info@salvatorecocuzza.it)
+- Translated using Weblate (Italian) (toscano.pino@tiscali.it)
+- Translated using Weblate (French) (julroy67@gmail.com)
+- Translated using Weblate (French) (vincent.lefebvre59@gmail.com)
+- Translated using Weblate (French) (ptoscano@redhat.com)
+- Translated using Weblate (French) (jfenal@free.fr)
+- Translated using Weblate (Japanese) (suanand@redhat.com)
+- Translated using Weblate (French) (leane.grasser@proton.me)
+- Translated using Weblate (Kannada) (jsefler@redhat.com)
+- Translated using Weblate (Spanish) (ehespinosa57@gmail.com)
+- Translated using Weblate (Spanish) (fserrador@gmail.com)
+- Translated using Weblate (German) (ptoscano@redhat.com)
+- Translated using Weblate (German) (rafaelff@gnome.org)
+- Translated using Weblate (German) (jsefler@redhat.com)
+- Translated using Weblate (Japanese) (ljanda@redhat.com)
+- Translated using Weblate (German) (atalanttore@googlemail.com)
+- Translated using Weblate (German) (patrick.vollandt@mein-gym.de)
+- Translated using Weblate (Norwegian Bokmål) (noreply@weblate.org)
+- Translations update from Fedora Weblate (#3771) (noreply@weblate.org)
+- chore: Update translation for jp and cn languages (jhnidek@redhat.com)
+- cockpit-test: make vm.install run offline (tomatus777@tomatus.cz)
+- chore: Update .pot file to include new strings (jhnidek@redhat.com)
+
 * Tue Aug 11 2026 Christopher Snyder <csnyder@redhat.com> 1.30.16-1
 - fix: Invalidate CurrentOwnerCache when managerlib.persist_consumer_cert used
   (csnyder@redhat.com)
