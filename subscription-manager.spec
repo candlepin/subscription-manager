@@ -95,7 +95,7 @@
 %global exclude_packages %{exclude_packages}"
 
 Name: subscription-manager
-Version: 1.29.55
+Version: 1.29.56
 Release: 1%{?dist}
 Summary: Tools and libraries for subscription and repository management
 %if 0%{?suse_version}
@@ -737,6 +737,45 @@ rmdir %{python_sitearch}/subscription_manager-*-*.egg-info --ignore-fail-on-non-
 rm -f /var/lib/rhsm/cache/rhsm_icon.json
 
 %changelog
+* Tue Dec 01 2026 Jiri Hnidek <jhnidek@redhat.com> 1.29.56-1
+- Added translation using Weblate (Swedish) (po@danielnylander.se)
+- Translated using Weblate (Latvian) (rprieditis@gmail.com)
+- Translated using Weblate (Georgian) (temuri.doghonadze@gmail.com)
+- Translated using Weblate (Georgian) (noreply-mt-weblate-translation-
+  memory@weblate.org)
+- Translated using Weblate (Chinese (Simplified) (zh_CN))
+  (kun17.kung317@silomails.com)
+- Translated using Weblate (Czech) (pavel.borecki@gmail.com)
+- Translated using Weblate (Norwegian Bokmål) (kjartan.maraas@proton.me)
+- fix: use Python 3.9 syntax in package persistence functions
+  (macano@redhat.com)
+- test: added new tests for the persistence related implemented functions
+  (macano@redhat.com)
+- feat: added package persistence info in packages profile (macano@redhat.com)
+- chore: [1.29] Update translation for jp and cn languages- #3778
+  (jhnidek@redhat.com)
+- Added translation using Weblate (Norwegian Bokmål) (kjartan.maraas@proton.me)
+- Translated using Weblate (French) (leane.grasser@proton.me)
+- Translated using Weblate (Czech) (pavel.borecki@gmail.com)
+- Translated using Weblate (Korean) (simmon@nplob.com)
+- Translated using Weblate (Russian) (adem4ik@gmail.com)
+- Update translation files (hosted@weblate.org)
+- cockpit-test: make vm.install run offline (tomatus777@tomatus.cz)
+- chore: [1.29] Update .pot file with strings for translation
+  (jhnidek@redhat.com)
+- Translated using Weblate (Russian) (adem4ik@gmail.com)
+- Translated using Weblate (Czech) (pavel.borecki@gmail.com)
+- Translated using Weblate (Georgian) (temuri.doghonadze@gmail.com)
+- Translated using Weblate (Spanish) (fserrador@gmail.com)
+- Translated using Weblate (Portuguese (Brazil)) (rafaelff@gnome.org)
+- Translated using Weblate (Czech) (jan.kalabza@gmail.com)
+- Translated using Weblate (Georgian) (noreply-mt-weblate-translation-
+  memory@weblate.org)
+- Translated using Weblate (Czech) (jan.kalabza@gmail.com)
+- Translated using Weblate (Czech) (noreply-mt-weblate-translation-
+  memory@weblate.org)
+- Translated using Weblate (Czech) (jan.kalabza@gmail.com)
+
 * Tue Aug 11 2026 Christopher Snyder <csnyder@redhat.com> 1.29.55-1
 - fix: Invalidate CurrentOwnerCache when managerlib.persist_consumer_cert used
   (csnyder@redhat.com)
