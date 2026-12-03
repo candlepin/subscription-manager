@@ -70,11 +70,11 @@ class TestListCommand(TestCliProxyCommand):
             ("*test pr*ct*", (True, False)),
             ("*test pr?ct*", (False, False)),
             ("*another*", (False, True)),
-            ("*product\\*", (True, False)),
+            ("*product[*]", (True, False)),
             ("*product?", (True, False)),
             ("*product?*", (True, False)),
-            ("*(\\?)*", (False, True)),
-            ("*test\\\\product", (False, True)),
+            ("*([?])*", (False, True)),
+            ("*test\\product", (False, True)),
         ]
 
         stub_sorter = StubCertSorter()
@@ -91,13 +91,16 @@ class TestListCommand(TestCliProxyCommand):
                 list_command.main(["--installed", "--matches", data[0]])
 
             for index, expected in enumerate(data[1]):
+                tested_prod = installed_product_certs[index]
                 if expected:
                     self.assertTrue(
-                        installed_product_certs[index].name in captured.out,
-                        "Expected product was not found in output for test data %i" % test_num,
+                        tested_prod.name in captured.out,
+                        "Expected product '%s' was not found in output for test data %i: %s" %
+                        (tested_prod.name, test_num, data),
                     )
                 else:
                     self.assertFalse(
-                        installed_product_certs[index].name in captured.out,
-                        "Unexpected product was found in output for test data %i" % test_num,
+                        tested_prod.name in captured.out,
+                        "Unexpected product '%s' was found in output for test data %i: %s" %
+                        (tested_prod.name, test_num, data),
                     )

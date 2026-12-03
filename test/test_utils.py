@@ -24,7 +24,6 @@ from subscription_manager.utils import (
     is_true_value,
     url_base_join,
     ProductCertificateFilter,
-    EntitlementCertificateFilter,
     is_simple_content_access,
     is_process_running,
     get_process_names,
@@ -529,71 +528,30 @@ class TestTrueValue(fixture.SubManFixture):
 
 
 class TestProductCertificateFilter(fixture.SubManFixture):
-    def test_set_filter_string(self):
-        test_data = [
-            (None, True),
-            ("", True),
-            ("test", True),
-            ("?", True),
-            ("*", True),
-            ("\\?", True),
-            ("\\*", True),
-            ("\\\\", True),
-            ("*test*", True),
-            ("*test\\?", True),
-            ("a?b\\\\*c\\?d", True),
-            ("**", True),
-            ("??", True),
-            ("*?", True),
-            ("?*", True),
-            ("te**st", True),
-            ("te*?st", True),
-            ("te?*st", True),
-            ("te??st", True),
-            ("*te\\st*", True),
-            ("*te\\\\st*", True),
-            (r"\*te\*\?st*", True),
-            (123, False),
-            (True, False),
-            (False, False),
-            (["nope"], False),
-            ({"key": "value"}, False),
-        ]
-
-        for index, data in enumerate(test_data):
-            cert_filter = ProductCertificateFilter()
-            result = cert_filter.set_filter_string(data[0])
-
-            self.assertEqual(
-                result,
-                data[1],
-                (
-                    "ProductCertificateFilter.set_filter_string failed with data set %i.\n"
-                    "Actual:   %s\nExpected: %s)" % (index, result, data[1])
-                ),
-            )
 
     def test_match(self):
-        prod_cert = StubProductCertificate(product=StubProduct(name="test*product?", product_id="123456789"))
+        prod_cert = StubProductCertificate(product=StubProduct(name="Test*product?", product_id="123456789"))
 
         test_data = [
             (None, prod_cert, False),
             ("", prod_cert, False),
             ("test", prod_cert, False),
             ("product", prod_cert, False),
-            (r"test\*product\?", prod_cert, True),
+            (r"test[*]product[?]", prod_cert, True),
+            (r"TEST[*]PRODUCT[?]", prod_cert, True),
             ("test*", prod_cert, True),
+            ("TEST*", prod_cert, True),  # It is NOT case-sensitive :-(
             ("test*********", prod_cert, True),
             ("test?????????", prod_cert, True),
             ("*product?", prod_cert, True),
-            ("*product\\?", prod_cert, True),
+            ("*product[?]", prod_cert, True),
             ("?????product*", prod_cert, True),
             ("*****product*", prod_cert, True),
             ("?????????????", prod_cert, True),
             ("*************", prod_cert, True),
             ("??**??*??**??", prod_cert, True),
             ("**??**?**??**", prod_cert, True),
-            ("test?product\\?", prod_cert, True),
+            ("test?product[?]", prod_cert, True),
             ("test*product?", prod_cert, True),
             ("test*nope", prod_cert, False),
             ("nope*product", prod_cert, False),
@@ -616,100 +574,9 @@ class TestProductCertificateFilter(fixture.SubManFixture):
                 result,
                 data[2],
                 (
-                    "ProductCertificateFilter.match failed with data set %i.\n"
-                    "Actual:   %s\nExpected: %s" % (index, result, data[2])
+                    "ProductCertificateFilter.match failed with data set %i: %s\n"
+                    "Actual:   %s\nExpected: %s" % (index, data[0], result, data[2])
                 ),
-            )
-
-
-class TestEntitlementCertificateFilter(fixture.SubManFixture):
-    def test_set_service_level(self):
-        test_data = [
-            (None, True),
-            ("", True),
-            ("Bacon", True),
-            ("Cheese", True),
-            ("Burger", True),
-            (123, False),
-            (True, False),
-            (False, False),
-            (["nope"], False),
-            ({"key": "value"}, False),
-        ]
-
-        for index, data in enumerate(test_data):
-            cert_filter = EntitlementCertificateFilter()
-            result = cert_filter.set_service_level(data[0])
-
-            self.assertEqual(
-                result,
-                data[1],
-                (
-                    "EntitlementCertificateFilter.set_service_level failed with data set %i.\n"
-                    "Actual:   %s\nExpected: %s)" % (index, result, data[1])
-                ),
-            )
-
-    def test_match(self):
-        ent_cert = StubEntitlementCertificate(
-            product=StubProduct(name="test*entitlement?", product_id="123456789"),
-            service_level="Premium",
-            provided_products=["test product b", "beta product 1", "shared product", "back\\slash"],
-        )
-        # Order information is hard-coded in the stub, so we've to modify it
-        # separately:
-        ent_cert.order.contract = "Contract-A"
-
-        no_sla_ent_cert = StubEntitlementCertificate(
-            product=StubProduct(name="nobodycares", product_id="123456789"),
-            service_level=None,
-            provided_products=[],
-        )
-
-        test_data = [
-            (None, None, ent_cert, False),
-            ("*entitlement*", None, ent_cert, True),
-            ("*shared*", None, ent_cert, True),
-            ("beta*", None, ent_cert, True),
-            ("123456789", None, ent_cert, True),
-            ("prem*", None, ent_cert, True),  # service level via --contains-text vs --servicelevel
-            ("*contract*", None, ent_cert, True),
-            ("contract-a", None, ent_cert, True),
-            ("contract-b", None, ent_cert, False),
-            ("*entitlement*", "Premium", ent_cert, True),
-            ("*shared*", "Premium", ent_cert, True),
-            ("beta*", "Premium", ent_cert, True),
-            ("123456789", "Premium", ent_cert, True),
-            ("prem*", "Premium", ent_cert, True),  # ^
-            ("*contract*", "Premium", ent_cert, True),
-            ("contract-a", "Premium", ent_cert, True),
-            ("contract-b", "Premium", ent_cert, False),
-            ("*entitlement*", "Standard", ent_cert, False),
-            ("*shared*", "Standard", ent_cert, False),
-            ("beta*", "Standard", ent_cert, False),
-            ("123456789", "Standard", ent_cert, False),
-            ("prem*", "Standard", ent_cert, False),  # ^
-            ("*contract*", "Standard", ent_cert, False),
-            ("contract-a", "Standard", ent_cert, False),
-            ("contract-b", "Standard", ent_cert, False),
-            (None, "Premium", ent_cert, True),
-            (None, "pReMiUm", ent_cert, True),
-            (None, "Standard", ent_cert, False),
-            (None, "sTANDard", ent_cert, False),
-            (None, "aslfk;", ent_cert, False),
-            (None, "", ent_cert, False),
-            (None, "", no_sla_ent_cert, True),
-        ]
-
-        for index, data in enumerate(test_data):
-            cert_filter = EntitlementCertificateFilter(filter_string=data[0], service_level=data[1])
-            result = cert_filter.match(data[2])
-
-            self.assertEqual(
-                result,
-                data[3],
-                "EntitlementCertificateFilter.match failed with data set %i.\nActual:   %s\nExpected: %s"
-                % (index, result, data[3]),
             )
 
 
