@@ -84,7 +84,7 @@
 %global exclude_packages %{exclude_packages}"
 
 Name: subscription-manager
-Version: 1.30.17
+Version: 1.31.0
 Release: 1%{?dist}
 Summary: Tools and libraries for subscription and repository management
 %if 0%{?suse_version}
@@ -684,6 +684,10 @@ rm -f /var/lib/rhsm/cache/rhsm_icon.json
 rm -f /var/lib/rhsm/cache/content_access_mode.json
 
 %changelog
+* Mon Dec 07 2026 Jiri Hnidek <jhnidek@redhat.com> 1.31.0-1
+- Translated using Weblate (Latvian) (rprieditis@gmail.com)
+- feat: Require our libdnf5/dnf plugins (jhnidek@redhat.com)
+
 * Tue Dec 01 2026 Jiri Hnidek <jhnidek@redhat.com> 1.30.17-1
 - Added translation using Weblate (Swedish) (po@danielnylander.se)
 - Translated using Weblate (Latvian) (rprieditis@gmail.com)
