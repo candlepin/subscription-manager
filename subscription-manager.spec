@@ -23,6 +23,7 @@
 
 %global use_dnf ((0%{?fedora} && 0%{?fedora} < 46) || (0%{?rhel} && 0%{?rhel} < 11))
 %global create_libdnf_rpm ((0%{?fedora} && 0%{?fedora} < 46) || (0%{?rhel} && 0%{?rhel} < 11))
+%global use_dnf5 ((0%{?fedora} && 0%{?fedora} >= 46) || (0%{?rhel} && 0%{?rhel} >= 11))
 
 %global _hardened_build 1
 %{!?__global_ldflags: %global __global_ldflags -Wl,-z,relro -Wl,-z,now}
@@ -160,6 +161,10 @@ Obsoletes: dnf-plugin-subscription-manager < 1.29.0
 %else
 Requires: dnf-plugin-subscription-manager = %{version}-%{release}
 %endif
+%endif
+
+%if %{use_dnf5}
+Requires: libdnf5-plugins-rhsm
 %endif
 
 %if %use_inotify
