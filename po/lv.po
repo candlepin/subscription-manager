@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-03-21 14:27+0100\n"
-"PO-Revision-Date: 2026-12-10 09:10+0000\n"
+"PO-Revision-Date: 2026-12-11 17:18+0000\n"
 "Last-Translator: Rihards Prieditis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <https://translate.fedoraproject.org/projects/"
 "subscription-manager/subscription-manager-1-28/lv/>\n"
@@ -1317,7 +1317,7 @@ msgstr "Apkopot sistēmas informāciju kā tar datni vai mapi"
 
 #: src/rhsm_debug/debug_commands.py:59
 msgid "the destination location of the result; default is /tmp"
-msgstr "rezultāta mērķa atrašanās vieta; noklusējums ir /tmp"
+msgstr "rezultāta galamērķa atrašanās vieta; noklusējums ir /tmp"
 
 #: src/rhsm_debug/debug_commands.py:64
 msgid "data will be in an uncompressed directory"
@@ -1342,8 +1342,8 @@ msgid ""
 "To use the no-archive option, the destination directory '%s' must exist on "
 "the same file system as the data assembly directory '%s'."
 msgstr ""
-"Lai izmantotu opciju no-archive, mērķa mapei „%s” jāatrodas tajā pašā datņu "
-"sistēmā, kur datu apkopošanas mape „%s”."
+"Lai izmantotu opciju no-archive, galamērķa mapei „%s” jāatrodas tajā pašā "
+"datņu sistēmā, kur datu apkopošanas mape „%s”."
 
 #: src/rhsm_debug/debug_commands.py:191 src/rhsm_debug/debug_commands.py:205
 #, python-format
@@ -2170,7 +2170,7 @@ msgstr "server_label"
 #: src/subscription_manager/gui/data/glade/choose_server.glade:111
 #: src/subscription_manager/gui/data/ui/choose_server.ui:112
 msgid "hostname[:port][/prefix]"
-msgstr "resursdators[:ports][/priedēklis]"
+msgstr "resursdators[:ports][/prefikss]"
 
 #: src/subscription_manager/gui/data/glade/choose_server.glade:121
 #: src/subscription_manager/gui/data/ui/choose_server.ui:121
@@ -3776,8 +3776,8 @@ msgid ""
 "Please provide a hostname with optional port and/or prefix: hostname[:port][/"
 "prefix]"
 msgstr ""
-"Lūdzu, norādiet resursdatora nosaukumu ar neobligātu portu un/vai priedēkli: "
-"resursdators[:ports][/priedēklis]"
+"Lūdzu, norādiet resursdatora nosaukumu ar neobligātu portu un/vai prefiksu: "
+"resursdators[:ports][/prefikss]"
 
 #: src/subscription_manager/gui/registergui.py:1825
 msgid "CA certificate for subscription service has not been installed."
@@ -4160,7 +4160,7 @@ msgstr ""
 
 #: src/subscription_manager/managercli.py:338
 msgid "server URL in the form of https://hostname:port/prefix"
-msgstr "servera URL formā https://resursdators:ports/priedēklis"
+msgstr "servera URL formā https://resursdators:ports/prefikss"
 
 #: src/subscription_manager/managercli.py:340
 msgid ""
@@ -4184,7 +4184,7 @@ msgstr "HTTP starpniekservera parole ar pamata autentifikāciju"
 
 #: src/subscription_manager/managercli.py:352
 msgid "host suffixes that should bypass HTTP proxy"
-msgstr "resursdatoru piedēkļi, kuriem jāapiet HTTP starpniekserveris"
+msgstr "resursdatoru sufiksi, kuriem jāapiet HTTP starpniekserveris"
 
 #: src/subscription_manager/managercli.py:362
 msgid ""
@@ -4726,7 +4726,7 @@ msgstr "Rādīt vai mainīt sistēmas nolūka iestatījumu usage"
 
 #: src/subscription_manager/managercli.py:1807
 msgid "base URL for content in form of https://hostname:port/prefix"
-msgstr "satura bāzes URL formā https://resursdators:ports/priedēklis"
+msgstr "satura bāzes URL formā https://resursdators:ports/prefikss"
 
 #: src/subscription_manager/managercli.py:1811
 msgid "name of the system to register, defaults to the hostname"
