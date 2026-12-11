@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: rhsm\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-08-14 15:31+0200\n"
-"PO-Revision-Date: 2026-11-22 23:18+0000\n"
+"PO-Revision-Date: 2026-12-11 17:05+0000\n"
 "Last-Translator: Rihards Prieditis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <https://translate.fedoraproject.org/projects/"
 "subscription-manager/subscription-manager-1-29/lv/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n % 10 == 0 || n % 100 >= 11 && n % 100 <= "
 "19) ? 0 : ((n % 10 == 1 && n % 100 != 11) ? 1 : 2);\n"
-"X-Generator: Weblate 2026.11.2\n"
+"X-Generator: Weblate 2026.12.1\n"
 
 #: /usr/lib64/python3.9/argparse.py:296
 msgid "usage: "
@@ -74,8 +74,8 @@ msgstr "nederīga conflict_resolution vērtība: %r"
 msgid "conflicting option string: %s"
 msgid_plural "conflicting option strings: %s"
 msgstr[0] "konfliktējošas opciju virknes: %s"
-msgstr[1] "konfliktējoša opcijas virkne: %s"
-msgstr[2] "konfliktējošas opciju virknes: %s"
+msgstr[1] "konfliktējošas opciju virknes: %s"
+msgstr[2] "konfliktējoša opcijas virkne: %s"
 
 #: /usr/lib64/python3.9/argparse.py:1661
 msgid "mutually exclusive arguments must be optional"
@@ -110,7 +110,7 @@ msgstr "nav atļauts ar argumentu %s"
 #: /usr/lib64/python3.9/argparse.py:1974 /usr/lib64/python3.9/argparse.py:1988
 #, python-format
 msgid "ignored explicit argument %r"
-msgstr "ignorēts skaidri norādīts arguments %r"
+msgstr "ignorēts tieši norādīts arguments %r"
 
 #: /usr/lib64/python3.9/argparse.py:2095
 #, python-format
@@ -139,8 +139,8 @@ msgstr "gaidīts vismaz viens arguments"
 msgid "expected %s argument"
 msgid_plural "expected %s arguments"
 msgstr[0] "gaidīti argumenti: %s"
-msgstr[1] "gaidīts %s arguments"
-msgstr[2] "gaidīti argumenti: %s"
+msgstr[1] "gaidīti argumenti: %s"
+msgstr[2] "gaidīts %s arguments"
 
 #: /usr/lib64/python3.9/argparse.py:2217
 #, python-format
@@ -329,13 +329,13 @@ msgid_plural ""
 "configuration in /etc/dnf/plugins/subscription-manager.conf"
 msgstr[0] ""
 "subscription-manager spraudnis atspējoja sistēmas repozitorijus (%d) saskaņā "
-"ar konfigurāciju failā /etc/dnf/plugins/subscription-manager.conf"
+"ar konfigurāciju datnē /etc/dnf/plugins/subscription-manager.conf"
 msgstr[1] ""
-"subscription-manager spraudnis atspējoja %d sistēmas repozitoriju saskaņā ar "
-"konfigurāciju failā /etc/dnf/plugins/subscription-manager.conf"
-msgstr[2] ""
 "subscription-manager spraudnis atspējoja sistēmas repozitorijus (%d) saskaņā "
-"ar konfigurāciju failā /etc/dnf/plugins/subscription-manager.conf"
+"ar konfigurāciju datnē /etc/dnf/plugins/subscription-manager.conf"
+msgstr[2] ""
+"subscription-manager spraudnis atspējoja %d sistēmas repozitoriju saskaņā ar "
+"konfigurāciju datnē /etc/dnf/plugins/subscription-manager.conf"
 
 #: src/plugins/dnf/subscription_manager.py:167
 msgid "Updating Subscription Management repositories."
@@ -372,20 +372,20 @@ msgstr ""
 #: src/rct/cert_commands.py:33
 #, python-format, python-brace-format
 msgid "%(prog)s {name} [OPTIONS] CERT_FILE"
-msgstr "%(prog)s {name} [OPCIJAS] SERTIFIKĀTA_FAILS"
+msgstr "%(prog)s {name} [OPCIJAS] SERTIFIKĀTA_DATNE"
 
 #: src/rct/cert_commands.py:41
 #, python-brace-format
 msgid "Unable to read certificate file '{certificate}': {exception}"
-msgstr "Nevar nolasīt sertifikāta failu „{certificate}”: {exception}"
+msgstr "Nevar nolasīt sertifikāta datni „{certificate}”: {exception}"
 
 #: src/rct/cert_commands.py:49
 msgid "You must specify a certificate file."
-msgstr "Jānorāda sertifikāta fails."
+msgstr "Jānorāda sertifikāta datne."
 
 #: src/rct/cert_commands.py:52
 msgid "The specified certificate file does not exist."
-msgstr "Norādītais sertifikāta fails neeksistē."
+msgstr "Norādītā sertifikāta datne neeksistē."
 
 #: src/rct/cert_commands.py:61
 msgid "Print certificate information"
@@ -435,11 +435,11 @@ msgstr "Manifesta zip ir nederīgs."
 #: src/rct/manifest_commands.py:83
 #, python-brace-format
 msgid "Unable to find file \"{file_path}\" in manifest."
-msgstr "Manifestā nevar atrast failu „{file_path}”."
+msgstr "Manifestā nevar atrast datni „{file_path}”."
 
 #: src/rct/manifest_commands.py:108
 msgid "Manifest zip attempted to extract outside of the base directory."
-msgstr "Manifesta zip mēģināja izvilkt ārpus bāzes direktorijas."
+msgstr "Manifesta zip mēģināja izvilkt ārpus bāzes mapes."
 
 #: src/rct/manifest_commands.py:114
 msgid "Unable to trace symbolic link.  Possibly circular linkage."
@@ -448,15 +448,15 @@ msgstr "Nevar izsekot simboliskajai saitei.  Iespējams, cikliska saistīšana."
 #: src/rct/manifest_commands.py:138
 #, python-format, python-brace-format
 msgid "%(prog)s {name} [OPTIONS] MANIFEST_FILE"
-msgstr "%(prog)s {name} [OPCIJAS] MANIFESTA_FAILS"
+msgstr "%(prog)s {name} [OPCIJAS] MANIFESTA_DATNE"
 
 #: src/rct/manifest_commands.py:143
 msgid "You must specify a manifest file."
-msgstr "Jānorāda manifesta fails."
+msgstr "Jānorāda manifesta datne."
 
 #: src/rct/manifest_commands.py:146
 msgid "The specified manifest file does not exist."
-msgstr "Norādītais manifesta fails neeksistē."
+msgstr "Norādītā manifesta datne neeksistē."
 
 #: src/rct/manifest_commands.py:172
 msgid "Print manifest information"
@@ -573,16 +573,16 @@ msgstr "Nepieciešams virt-who"
 
 #: src/rct/manifest_commands.py:262
 msgid "Entitlement File"
-msgstr "Piešķīruma fails"
+msgstr "Piešķīruma datne"
 
 #: src/rct/manifest_commands.py:267
 msgid "Certificate File"
-msgstr "Sertifikāta fails"
+msgstr "Sertifikāta datne"
 
 #: src/rct/manifest_commands.py:273
 #, python-brace-format
 msgid "Unable to read certificate file '{certificate_file}': {exception}"
-msgstr "Nevar nolasīt sertifikāta failu „{certificate_file}”: {exception}"
+msgstr "Nevar nolasīt sertifikāta datni „{certificate_file}”: {exception}"
 
 #: src/rct/manifest_commands.py:277
 msgid "Certificate Version"
@@ -614,18 +614,18 @@ msgstr "Izmest manifesta saturu"
 
 #: src/rct/manifest_commands.py:329
 msgid "directory to extract the manifest to"
-msgstr "direktorija, kurā izvilkt manifestu"
+msgstr "mape, kurā izvilkt manifestu"
 
 #: src/rct/manifest_commands.py:337
 msgid "overwrite files which may exist"
-msgstr "pārrakstīt failus, kas var eksistēt"
+msgstr "pārrakstīt datnes, kas var eksistēt"
 
 #: src/rct/manifest_commands.py:348
 #, python-brace-format
 msgid "File \"{filename}\" exists. Use -f to force overwriting the file."
 msgstr ""
-"Fails „{filename}” eksistē. Lai piespiestu faila pārrakstīšanu, izmantojiet -"
-"f."
+"Datne „{filename}” eksistē. Lai piespiestu datnes pārrakstīšanu, "
+"izmantojiet -f."
 
 #: src/rct/manifest_commands.py:354
 msgid "Manifest could not be written:"
@@ -634,11 +634,11 @@ msgstr "Manifestu nevarēja ierakstīt:"
 #: src/rct/manifest_commands.py:368
 #, python-brace-format
 msgid "The manifest has been dumped to the {destination} directory"
-msgstr "Manifests izmests direktorijā {destination}"
+msgstr "Manifests izmests mapē {destination}"
 
 #: src/rct/manifest_commands.py:374
 msgid "The manifest has been dumped to the current directory"
-msgstr "Manifests izmests pašreizējā direktorijā"
+msgstr "Manifests izmests pašreizējā mapē"
 
 #: src/rct/printing.py:38
 msgid "Product"
@@ -992,15 +992,15 @@ msgstr ""
 
 #: src/rhsm_debug/debug_commands.py:53
 msgid "Assemble system information as a tar file or directory"
-msgstr "Apkopot sistēmas informāciju kā tar failu vai direktoriju"
+msgstr "Apkopot sistēmas informāciju kā tar datni vai mapi"
 
 #: src/rhsm_debug/debug_commands.py:62
 msgid "the destination location of the result; default is /tmp"
-msgstr "rezultāta mērķa atrašanās vieta; noklusējums ir /tmp"
+msgstr "rezultāta galamērķa atrašanās vieta; noklusējums ir /tmp"
 
 #: src/rhsm_debug/debug_commands.py:71
 msgid "data will be in an uncompressed directory"
-msgstr "dati būs nesaspiestā direktorijā"
+msgstr "dati būs nesaspiestā mapē"
 
 #: src/rhsm_debug/debug_commands.py:78
 msgid "only data not already included in sos report will be collected"
@@ -1013,7 +1013,7 @@ msgstr "%(prog)s {name} [OPCIJAS] "
 
 #: src/rhsm_debug/debug_commands.py:110
 msgid "The directory specified by '--destination' must already exist."
-msgstr "Ar '--destination' norādītajai direktorijai jau jāeksistē."
+msgstr "Ar '--destination' norādītajai mapei jau jāeksistē."
 
 #: src/rhsm_debug/debug_commands.py:115
 #, python-brace-format
@@ -1021,9 +1021,8 @@ msgid ""
 "To use the no-archive option, the destination directory '{destination}' must "
 "exist on the same file system as the data assembly directory '{assembly}'."
 msgstr ""
-"Lai izmantotu opciju no-archive, mērķa direktorijai „{destination}” "
-"jāatrodas tajā pašā failu sistēmā, kur datu apkopošanas direktorija „"
-"{assembly}”."
+"Lai izmantotu opciju no-archive, mērķa mapei „{destination}” jāatrodas tajā "
+"pašā datņu sistēmā, kur datu apkopošanas mape „{assembly}”."
 
 #: src/rhsm_debug/debug_commands.py:216
 #, python-brace-format
@@ -1038,7 +1037,7 @@ msgstr "Ierakstīts: {destination_dir_name}"
 #: src/rhsm_debug/debug_commands.py:233
 #, python-brace-format
 msgid "Unable to create zip file of system information: {error}"
-msgstr "Nevar izveidot sistēmas informācijas zip failu: {error}"
+msgstr "Nevar izveidot sistēmas informācijas zip datni: {error}"
 
 #: src/rhsmlib/dbus/objects/register.py:148
 #, python-format
@@ -1066,10 +1065,10 @@ msgstr[0] ""
 "šādus laukus: {conflict_msg}"
 msgstr[1] ""
 "Brīdinājums: piešķīrumu servera administrators šai sistēmai nesen iestatīja "
-"šādu lauku: {conflict_msg}"
+"šādus laukus: {conflict_msg}"
 msgstr[2] ""
 "Brīdinājums: piešķīrumu servera administrators šai sistēmai nesen iestatīja "
-"šādus laukus: {conflict_msg}"
+"šādu lauku: {conflict_msg}"
 
 #: src/rhsmlib/dbus/service_wrapper.py:54
 #, python-brace-format
@@ -1521,8 +1520,8 @@ msgid ""
 msgid_plural ""
 "Warning: Provided values {vals} are not included in the list of valid values"
 msgstr[0] "Brīdinājums: norādītās vērtības {vals} nav derīgo vērtību sarakstā"
-msgstr[1] "Brīdinājums: norādītā vērtība {vals} nav derīgo vērtību sarakstā"
-msgstr[2] "Brīdinājums: norādītās vērtības {vals} nav derīgo vērtību sarakstā"
+msgstr[1] "Brīdinājums: norādītās vērtības {vals} nav derīgo vērtību sarakstā"
+msgstr[2] "Brīdinājums: norādītā vērtība {vals} nav derīgo vērtību sarakstā"
 
 #: src/subscription_manager/cli_command/abstract_syspurpose.py:264
 #, python-brace-format
@@ -1641,7 +1640,7 @@ msgid ""
 "A file from which to read pool IDs. If a hyphen is provided, pool IDs will "
 "be read from stdin."
 msgstr ""
-"Fails, no kura nolasīt krājumu ID. Ja norādīta defise, krājumu ID tiks "
+"Datne, no kura nolasīt krājumu ID. Ja norādīta defise, krājumu ID tiks "
 "nolasīti no stdin."
 
 #: src/subscription_manager/cli_command/attach.py:85
@@ -1685,12 +1684,12 @@ msgstr "Kļūda: saņemtie dati nesatur nevienu krājuma ID."
 #: src/subscription_manager/cli_command/attach.py:137
 #, python-brace-format
 msgid "Error: The file \"{file}\" does not contain any pool IDs."
-msgstr "Kļūda: fails „{file}” nesatur nevienu krājuma ID."
+msgstr "Kļūda: datne „{file}” nesatur nevienu krājuma ID."
 
 #: src/subscription_manager/cli_command/attach.py:144
 #, python-brace-format
 msgid "Error: The file \"{file}\" does not exist or cannot be read."
-msgstr "Kļūda: fails „{file}” neeksistē vai nav nolasāms."
+msgstr "Kļūda: datne „{file}” neeksistē vai nav nolasāms."
 
 #: src/subscription_manager/cli_command/attach.py:158
 #, python-brace-format
@@ -1795,7 +1794,7 @@ msgstr ""
 
 #: src/subscription_manager/cli_command/cli.py:152
 msgid "server URL in the form of https://hostname:port/prefix"
-msgstr "servera URL formā https://resursdators:ports/priedēklis"
+msgstr "servera URL formā https://resursdators:ports/prefikss"
 
 #: src/subscription_manager/cli_command/cli.py:159
 msgid ""
@@ -1819,7 +1818,7 @@ msgstr "HTTP starpniekservera parole ar pamata autentifikāciju"
 
 #: src/subscription_manager/cli_command/cli.py:188
 msgid "host suffixes that should bypass HTTP proxy"
-msgstr "resursdatoru piedēkļi, kuriem jāapiet HTTP starpniekserveris"
+msgstr "resursdatoru sufiksi, kuriem jāapiet HTTP starpniekserveris"
 
 #: src/subscription_manager/cli_command/cli.py:197
 msgid "Do not display progress messages"
@@ -2010,8 +2009,8 @@ msgstr "Kļūda: vienu un to pašu vidi nedrīkst norādīt vairāk nekā vienre
 msgid "No such environment: {names}"
 msgid_plural "No such environments: {names}"
 msgstr[0] "Nav šādu vižu: {names}"
-msgstr[1] "Nav šādas vides: {names}"
-msgstr[2] "Nav šādu vižu: {names}"
+msgstr[1] "Nav šādu vižu: {names}"
+msgstr[2] "Nav šādas vides: {names}"
 
 #: src/subscription_manager/cli_command/facts.py:32
 msgid "View or update the detected system information"
@@ -2095,8 +2094,8 @@ msgstr "Nav"
 msgid "environment name: {environment_name}"
 msgid_plural "environment names: {environment_name}"
 msgstr[0] "vižu nosaukumi: {environment_name}"
-msgstr[1] "vides nosaukums: {environment_name}"
-msgstr[2] "vižu nosaukumi: {environment_name}"
+msgstr[1] "vižu nosaukumi: {environment_name}"
+msgstr[2] "vides nosaukums: {environment_name}"
 
 #: src/subscription_manager/cli_command/identity.py:137
 msgid "Identity certificate has been regenerated."
@@ -2118,7 +2117,7 @@ msgstr ""
 
 #: src/subscription_manager/cli_command/import_cert.py:41
 msgid "certificate file to import (can be specified more than once)"
-msgstr "importējamais sertifikāta fails (var norādīt vairākkārt)"
+msgstr "importējamā sertifikāta datne (var norādīt vairākkārt)"
 
 #: src/subscription_manager/cli_command/import_cert.py:49
 msgid ""
@@ -2143,7 +2142,7 @@ msgstr "Sertifikāts {file} veiksmīgi importēts"
 #, python-brace-format
 msgid "{file} is not a valid certificate file. Please use a valid certificate."
 msgstr ""
-"{file} nav derīgs sertifikāta fails. Lūdzu, izmantojiet derīgu sertifikātu."
+"{file} nav derīga sertifikāta datne. Lūdzu, izmantojiet derīgu sertifikātu."
 
 #: src/subscription_manager/cli_command/import_cert.py:94
 msgid ""
@@ -2151,12 +2150,12 @@ msgid ""
 "more information."
 msgstr ""
 "Importējot sertifikātu, radās kļūda. Plašāku informāciju skatiet žurnāla "
-"failā."
+"datnē."
 
 #: src/subscription_manager/cli_command/import_cert.py:100
 #, python-brace-format
 msgid "{file}: file not found."
-msgstr "{file}: fails nav atrasts."
+msgstr "{file}: datne nav atrasta."
 
 #: src/subscription_manager/cli_command/list.py:49
 msgid "Future Subscription"
@@ -2800,7 +2799,7 @@ msgstr "Visi lokālie dati atsvaidzināti"
 
 #: src/subscription_manager/cli_command/register.py:68
 msgid "base URL for content in form of https://hostname:port/prefix"
-msgstr "satura bāzes URL formā https://resursdators:ports/priedēklis"
+msgstr "satura bāzes URL formā https://resursdators:ports/prefikss"
 
 #: src/subscription_manager/cli_command/register.py:81
 msgid "name of the system to register, defaults to the hostname"
@@ -3091,8 +3090,8 @@ msgstr "Visi abonementi serverī ir noņemti."
 msgid "%s subscription removed at the server."
 msgid_plural "%s subscriptions removed at the server."
 msgstr[0] "Serverī noņemtie abonementi: %s."
-msgstr[1] "Serverī noņemts %s abonements."
-msgstr[2] "Serverī noņemtie abonementi: %s."
+msgstr[1] "Serverī noņemtie abonementi: %s."
+msgstr[2] "Serverī noņemts %s abonements."
 
 #: src/subscription_manager/cli_command/remove.py:178
 #: src/subscription_manager/cli_command/remove.py:214
@@ -3105,8 +3104,8 @@ msgstr "Nevar veikt noņemšanu šī izņēmuma dēļ: {e}"
 msgid "{total} subscription removed from this system."
 msgid_plural "{total} subscriptions removed from this system."
 msgstr[0] "No šīs sistēmas noņemtie abonementi: {total}."
-msgstr[1] "No šīs sistēmas noņemts {total} abonements."
-msgstr[2] "No šīs sistēmas noņemtie abonementi: {total}."
+msgstr[1] "No šīs sistēmas noņemtie abonementi: {total}."
+msgstr[2] "No šīs sistēmas noņemts {total} abonements."
 
 #: src/subscription_manager/cli_command/remove.py:206
 #, python-brace-format
@@ -3367,8 +3366,8 @@ msgstr "abonementu pārvaldības kārtulas: {version}"
 msgid "%s local certificate has been deleted."
 msgid_plural "%s local certificates have been deleted."
 msgstr[0] "Izdzēsti lokālie sertifikāti: %s."
-msgstr[1] "Izdzēsts %s lokālais sertifikāts."
-msgstr[2] "Izdzēsti lokālie sertifikāti: %s."
+msgstr[1] "Izdzēsti lokālie sertifikāti: %s."
+msgstr[2] "Izdzēsts %s lokālais sertifikāts."
 
 #: src/subscription_manager/entcertlib.py:453
 #, python-format
@@ -3555,10 +3554,10 @@ msgstr[0] ""
 "(Beigsies pēc {time} sekundēm)"
 msgstr[1] ""
 "Pārsniegts servera pieprasījumu ātruma ierobežojums, lūdzu, mēģiniet vēlāk. "
-"(Beigsies pēc {time} sekundes)"
+"(Beigsies pēc {time} sekundēm)"
 msgstr[2] ""
 "Pārsniegts servera pieprasījumu ātruma ierobežojums, lūdzu, mēģiniet vēlāk. "
-"(Beigsies pēc {time} sekundēm)"
+"(Beigsies pēc {time} sekundes)"
 
 #: src/subscription_manager/i18n_argparse.py:50
 #, python-brace-format
