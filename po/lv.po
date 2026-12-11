@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: rhsm\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-08-12 10:49+0200\n"
-"PO-Revision-Date: 2026-12-03 16:51+0000\n"
+"PO-Revision-Date: 2026-12-11 17:05+0000\n"
 "Last-Translator: Rihards Prieditis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <https://translate.fedoraproject.org/projects/"
 "subscription-manager/subscription-manager-main/lv/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n % 10 == 0 || n % 100 >= 11 && n % 100 <= "
 "19) ? 0 : ((n % 10 == 1 && n % 100 != 11) ? 1 : 2);\n"
-"X-Generator: Weblate 2026.12\n"
+"X-Generator: Weblate 2026.12.1\n"
 
 #: /usr/lib64/python3.12/argparse.py:228
 #, python-format
@@ -150,7 +150,7 @@ msgstr "neviennozīmīga opcija: %(option)s var atbilst %(matches)s"
 #: /usr/lib64/python3.12/argparse.py:2094
 #, python-format
 msgid "ignored explicit argument %r"
-msgstr "ignorēts skaidri norādīts arguments %r"
+msgstr "ignorēts tieši norādīts arguments %r"
 
 #: /usr/lib64/python3.12/argparse.py:2230
 #, python-format
@@ -996,7 +996,7 @@ msgstr "Apkopot sistēmas informāciju kā tar datni vai mapi"
 
 #: src/rhsm_debug/debug_commands.py:62
 msgid "the destination location of the result; default is /tmp"
-msgstr "rezultāta mērķa atrašanās vieta; noklusējums ir /tmp"
+msgstr "rezultāta galamērķa atrašanās vieta; noklusējums ir /tmp"
 
 #: src/rhsm_debug/debug_commands.py:71
 msgid "data will be in an uncompressed directory"
@@ -1021,8 +1021,8 @@ msgid ""
 "To use the no-archive option, the destination directory '{destination}' must "
 "exist on the same file system as the data assembly directory '{assembly}'."
 msgstr ""
-"Lai izmantotu opciju no-archive, mērķa mapei „{destination}” jāatrodas tajā "
-"pašā datņu sistēmā, kur datu apkopošanas mape „{assembly}”."
+"Lai izmantotu opciju no-archive, galamērķa mapei „{destination}” jāatrodas "
+"tajā pašā datņu sistēmā, kur datu apkopošanas mape „{assembly}”."
 
 #: src/rhsm_debug/debug_commands.py:215
 #, python-brace-format
@@ -1481,7 +1481,7 @@ msgstr "Visi lokālie dati noņemti"
 
 #: src/subscription_manager/cli_command/cli.py:132
 msgid "server URL in the form of https://hostname:port/prefix"
-msgstr "servera URL formā https://resursdators:ports/priedēklis"
+msgstr "servera URL formā https://resursdators:ports/prefikss"
 
 #: src/subscription_manager/cli_command/cli.py:139
 msgid ""
@@ -1505,7 +1505,7 @@ msgstr "HTTP starpniekservera parole ar pamata autentifikāciju"
 
 #: src/subscription_manager/cli_command/cli.py:168
 msgid "host suffixes that should bypass HTTP proxy"
-msgstr "resursdatoru piedēkļi, kuriem jāapiet HTTP starpniekserveris"
+msgstr "resursdatoru sufiksi, kuriem jāapiet HTTP starpniekserveris"
 
 #: src/subscription_manager/cli_command/cli.py:177
 msgid "Do not display progress messages"
@@ -2027,7 +2027,7 @@ msgstr "Visi lokālie dati atsvaidzināti"
 
 #: src/subscription_manager/cli_command/register.py:63
 msgid "base URL for content in form of https://hostname:port/prefix"
-msgstr "satura bāzes URL formā https://resursdators:ports/priedēklis"
+msgstr "satura bāzes URL formā https://resursdators:ports/prefikss"
 
 #: src/subscription_manager/cli_command/register.py:76
 msgid "name of the system to register, defaults to the hostname"
