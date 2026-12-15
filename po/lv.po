@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-03-21 14:27+0100\n"
-"PO-Revision-Date: 2026-12-10 09:10+0000\n"
+"PO-Revision-Date: 2026-12-15 09:50+0000\n"
 "Last-Translator: Rihards Prieditis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <https://translate.fedoraproject.org/projects/"
 "subscription-manager/subscription-manager-1-28/lv/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n % 10 == 0 || n % 100 >= 11 && n % 100 <= "
 "19) ? 0 : ((n % 10 == 1 && n % 100 != 11) ? 1 : 2);\n"
-"X-Generator: Weblate 2026.12.1\n"
+"X-Generator: Weblate 2026.12.2\n"
 
 #: /usr/lib64/python3.6/argparse.py:295
 msgid "usage: "
@@ -948,7 +948,7 @@ msgstr "Manifestā nevar atrast datni „%s”."
 
 #: src/rct/manifest_commands.py:109
 msgid "Manifest zip attempted to extract outside of the base directory."
-msgstr "Manifesta zip mēģināja izvilkt ārpus bāzes mapes."
+msgstr "Manifesta zip mēģināja izvilkt ārpus bāzes direktorijas."
 
 #: src/rct/manifest_commands.py:115
 msgid "Unable to trace symbolic link.  Possibly circular linkage."
@@ -1126,7 +1126,7 @@ msgstr "Izmest manifesta saturu"
 
 #: src/rct/manifest_commands.py:316
 msgid "directory to extract the manifest to"
-msgstr "mape, kurā izvilkt manifestu"
+msgstr "direktorija, kurā izvilkt manifestu"
 
 #: src/rct/manifest_commands.py:319
 msgid "overwrite files which may exist"
@@ -1145,11 +1145,11 @@ msgstr "Manifestu nevarēja ierakstīt:"
 #: src/rct/manifest_commands.py:344
 #, python-format
 msgid "The manifest has been dumped to the %s directory"
-msgstr "Manifests izmests mapē %s"
+msgstr "Manifests izmests direktorijā %s"
 
 #: src/rct/manifest_commands.py:347
 msgid "The manifest has been dumped to the current directory"
-msgstr "Manifests izmests pašreizējā mapē"
+msgstr "Manifests izmests pašreizējā direktorijā"
 
 #: src/rct/printing.py:47 src/subscription_manager/gui/installedtab.py:80
 #: src/subscription_manager/gui/widgets.py:408
@@ -1313,15 +1313,15 @@ msgstr ""
 
 #: src/rhsm_debug/debug_commands.py:54
 msgid "Assemble system information as a tar file or directory"
-msgstr "Apkopot sistēmas informāciju kā tar datni vai mapi"
+msgstr "Apkopot sistēmas informāciju kā tar datni vai direktoriju"
 
 #: src/rhsm_debug/debug_commands.py:59
 msgid "the destination location of the result; default is /tmp"
-msgstr "rezultāta mērķa atrašanās vieta; noklusējums ir /tmp"
+msgstr "rezultāta galamērķa atrašanās vieta; noklusējums ir /tmp"
 
 #: src/rhsm_debug/debug_commands.py:64
 msgid "data will be in an uncompressed directory"
-msgstr "dati būs nesaspiestā mapē"
+msgstr "dati būs nesaspiestā direktorijā"
 
 #: src/rhsm_debug/debug_commands.py:67
 msgid "only data not already included in sos report will be collected"
@@ -1334,7 +1334,7 @@ msgstr "%(prog)s {name} [OPCIJAS] "
 
 #: src/rhsm_debug/debug_commands.py:90
 msgid "The directory specified by '--destination' must already exist."
-msgstr "Ar '--destination' norādītajai mapei jau jāeksistē."
+msgstr "Ar '--destination' norādītajai direktorijai jau jāeksistē."
 
 #: src/rhsm_debug/debug_commands.py:94
 #, python-format
@@ -1342,8 +1342,8 @@ msgid ""
 "To use the no-archive option, the destination directory '%s' must exist on "
 "the same file system as the data assembly directory '%s'."
 msgstr ""
-"Lai izmantotu opciju no-archive, mērķa mapei „%s” jāatrodas tajā pašā datņu "
-"sistēmā, kur datu apkopošanas mape „%s”."
+"Lai izmantotu opciju no-archive, galamērķa direktorijai „%s” jāatrodas tajā "
+"pašā datņu sistēmā, kur datu apkopošanas direktorija „%s”."
 
 #: src/rhsm_debug/debug_commands.py:191 src/rhsm_debug/debug_commands.py:205
 #, python-format
@@ -2170,7 +2170,7 @@ msgstr "server_label"
 #: src/subscription_manager/gui/data/glade/choose_server.glade:111
 #: src/subscription_manager/gui/data/ui/choose_server.ui:112
 msgid "hostname[:port][/prefix]"
-msgstr "resursdators[:ports][/priedēklis]"
+msgstr "resursdators[:ports][/prefikss]"
 
 #: src/subscription_manager/gui/data/glade/choose_server.glade:121
 #: src/subscription_manager/gui/data/ui/choose_server.ui:121
@@ -3776,8 +3776,8 @@ msgid ""
 "Please provide a hostname with optional port and/or prefix: hostname[:port][/"
 "prefix]"
 msgstr ""
-"Lūdzu, norādiet resursdatora nosaukumu ar neobligātu portu un/vai priedēkli: "
-"resursdators[:ports][/priedēklis]"
+"Lūdzu, norādiet resursdatora nosaukumu ar neobligātu portu un/vai prefiksu: "
+"resursdators[:ports][/prefikss]"
 
 #: src/subscription_manager/gui/registergui.py:1825
 msgid "CA certificate for subscription service has not been installed."
@@ -4160,7 +4160,7 @@ msgstr ""
 
 #: src/subscription_manager/managercli.py:338
 msgid "server URL in the form of https://hostname:port/prefix"
-msgstr "servera URL formā https://resursdators:ports/priedēklis"
+msgstr "servera URL formā https://resursdators:ports/prefikss"
 
 #: src/subscription_manager/managercli.py:340
 msgid ""
@@ -4184,7 +4184,7 @@ msgstr "HTTP starpniekservera parole ar pamata autentifikāciju"
 
 #: src/subscription_manager/managercli.py:352
 msgid "host suffixes that should bypass HTTP proxy"
-msgstr "resursdatoru piedēkļi, kuriem jāapiet HTTP starpniekserveris"
+msgstr "resursdatoru sufiksi, kuriem jāapiet HTTP starpniekserveris"
 
 #: src/subscription_manager/managercli.py:362
 msgid ""
@@ -4726,7 +4726,7 @@ msgstr "Rādīt vai mainīt sistēmas nolūka iestatījumu usage"
 
 #: src/subscription_manager/managercli.py:1807
 msgid "base URL for content in form of https://hostname:port/prefix"
-msgstr "satura bāzes URL formā https://resursdators:ports/priedēklis"
+msgstr "satura bāzes URL formā https://resursdators:ports/prefikss"
 
 #: src/subscription_manager/managercli.py:1811
 msgid "name of the system to register, defaults to the hostname"
@@ -4752,7 +4752,7 @@ msgid ""
 "environments is controlled by the entitlement server"
 msgstr ""
 "reģistrēties konkrētā vidē (viena vērtība) vai vairākās vidēs (ar komatiem "
-"atdalīts saraksts) mērķa organizācijā. Iespēju izmantot vairākas vides "
+"atdalīts saraksts) galamērķa organizācijā. Iespēju izmantot vairākas vides "
 "nosaka piešķīrumu serveris"
 
 #: src/subscription_manager/managercli.py:1821
