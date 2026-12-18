@@ -24,6 +24,7 @@ import signal
 import socket
 import syslog
 import uuid
+from fnmatch import fnmatchcase
 from typing import Dict, Iterable, Iterator, Optional, Tuple, TYPE_CHECKING
 
 import urllib
@@ -424,69 +425,10 @@ class ProductCertificateFilter(CertificateFilter):
     def __init__(self, filter_string=None):
         super(ProductCertificateFilter, self).__init__()
 
-        self._fs_regex = None
+        self.filter_string = filter_string
 
-        if filter_string is not None:
-            self.set_filter_string(filter_string)
-
-    def set_filter_string(self, filter_string: Optional[str]) -> bool:
-        """
-        Sets this filter's filter string to the specified string. The filter string may use ? or *
-        for wildcards, representing one or any characters, respectively.
-
-        Returns True if the specified filter string was processed and assigned successfully; False
-        otherwise.
-        """
-        literals = []
-        wildcards = []
-        translated = []
-        output = False
-
-        wildcard_map = {
-            "*": ".*",
-            "?": ".",
-        }
-
-        expression = """
-            ((?:                # A captured, non-capture group :)
-                [^*?\\\\]*        # Character literals and other uninteresting junk (greedy)
-                (?:\\\\.?)*       # Anything escaped with a backslash, or just a trailing backslash
-            )*)                 # Repeat the above sequence 0+ times, greedily
-            ([*?]|\\Z)           # Any of our wildcards (* or ?) not preceded by a backslash OR end of input
-        """
-
-        if filter_string is not None:
-            try:
-                # Break it up based on our special characters...
-                for match in re.finditer(expression, filter_string, re.VERBOSE):
-                    literals.append(match.group(1))
-
-                    if match.group(2):
-                        wildcards.append(match.group(2))
-
-                # ...and put it all back together.
-                for literal in literals:
-                    # Impl note:
-                    # Unfortunately we need to unescape the literals so they can be safely re-escaped by the
-                    # re.escape method; lest we risk doubly-escaping some stuff and breaking our regex
-                    # horribly.
-                    literal = re.sub(r"\\([*?\\])", r"\1", literal)
-                    literal = re.escape(literal)
-
-                    translated.append(literal)
-                    if len(wildcards):
-                        translated.append(wildcard_map.get(wildcards.pop(0)))
-
-                self._fs_regex = re.compile("^%s$" % "".join(translated), re.IGNORECASE)
-                output = True
-            except TypeError:
-                # Invalid filter string type. Rethrow with a proper message and backtrace?
-                pass
-        else:
-            self._fs_regex = None
-            output = True
-
-        return output
+    def __str__(self):
+        return f"{type(self)}: {self.filter_string}"
 
     def match(self, cert: "EntitlementCertificate") -> bool:
         """
@@ -494,75 +436,24 @@ class ProductCertificateFilter(CertificateFilter):
         Returns True if the specified certificate matches this filter's restrictions ; False
         otherwise.
         """
-        # Check filter string (contains-text)
-        if self._fs_regex is not None:
-            # Perhaps we should be validating our input object here...?
+        if self.filter_string is not None:
+            # The original code used \ for escaping wildcards. The fnmatch uses [<WILDCARD>]
+            # for escaping wildcards (e.g. [*] or [?] or [[].) The question is: Is it really
+            # needed to escape wildcards? Because there are no products containing wildcards
+            # in names os product IDs and probably nobody has never tried to search anything
+            # using \* or \? or anything like this.
+            folded_pat = self.filter_string.casefold()
             for product in cert.products:
-                if (product.name and self._fs_regex.match(product.name) is not None) or (
-                    product.id and self._fs_regex.match(product.id) is not None
-                ):
+                product_name_matches = False
+                product_id_matches = False
+                if product.name:
+                    product_name_matches = fnmatchcase(product.name.casefold(), folded_pat)
+                if not product_name_matches and product.id:
+                    product_id_matches = fnmatchcase(product.id.casefold(), folded_pat)
+                if product_name_matches or product_id_matches:
                     return True
 
         return False
-
-
-class EntitlementCertificateFilter(ProductCertificateFilter):
-    def __init__(self, filter_string: Optional[str] = None, service_level: Optional[str] = None):
-        super(EntitlementCertificateFilter, self).__init__(filter_string=filter_string)
-
-        self._sl_filter = None
-
-        if service_level is not None:
-            self.set_service_level(service_level)
-
-    def set_service_level(self, service_level):
-        """
-        Sets this filter's required service level to the level specified. Service level filters are
-        case insensitive.
-
-        Returns True if the service level filter was set successfully; False otherwise.
-        """
-
-        output = False
-
-        if service_level is not None:
-            try:
-                self._sl_filter = "" + service_level.lower()
-                output = True
-            except (TypeError, AttributeError):
-                # Likely not a string or otherwise bad input.
-                pass
-
-        else:
-            self._sl_filter = None
-            output = True
-
-        return output
-
-    def match(self, cert):
-        """
-        Checks if the specified certificate matches this filter's restrictions.
-        Returns True if the specified certificate matches this filter's restrictions ; False
-        otherwise.
-        """
-        # Again: perhaps we should be validating our input object here...?
-
-        # Check for exact match on service level:
-        cert_service_level = ""  # No service level should match "".
-        if cert.order and cert.order.service_level:
-            cert_service_level = cert.order.service_level
-        sl_check = self._sl_filter is None or cert_service_level.lower() == self._sl_filter.lower()
-
-        # Check filter string (contains-text)
-        fs_check = self._fs_regex is None or (
-            super(EntitlementCertificateFilter, self).match(cert)
-            or (cert.order.name and self._fs_regex.match(cert.order.name) is not None)
-            or (cert.order.sku and self._fs_regex.match(cert.order.sku) is not None)
-            or (cert.order.service_level and self._fs_regex.match(cert.order.service_level) is not None)
-            or (cert.order.contract and self._fs_regex.match(cert.order.contract) is not None)
-        )
-
-        return sl_check and fs_check and (self._sl_filter is not None or self._fs_regex is not None)
 
 
 def print_error(message: str) -> None:
